@@ -8,6 +8,9 @@
 
 Demostrar cómo el envío masivo de paquetes CDP falsos puede afectar el funcionamiento de un dispositivo Cisco, permitiendo observar el impacto que este tipo de ataque puede tener sobre los recursos y la disponibilidad de la red.
 
+### Topología de Red
+![Topología de Red](https://i.postimg.cc/rFRGGNCy/CDP-1.png)
+
 ---
 
 ## 🎯 Objetivo del Script
@@ -77,29 +80,16 @@ sudo python3 dos_cdp.py
 
 ## 📸 Capturas de Pantalla
 
-### Topología de Red
-![Topología de Red](images/image2.png)
-
-### Configuración de la red
-![Configuración de la red](images/image3.png)
-
 ### Tabla CDP con "show cdp neighbors" antes del ataque
-![Tabla CDP antes del ataque](images/image4.png)
+![Tabla CDP antes del ataque](https://i.postimg.cc/ZY2Dpcv0/CDP-CAP-1.png)
 
 ### Ataque corriendo - envío de CDP falsos
-![Ataque corriendo](images/image5.png)
-
-### Tabla CDP llenándose durante el ataque
-![Tabla CDP durante el ataque](images/image6.png)
+![Ataque corriendo](https://i.postimg.cc/cLN95Lmx/CDP-CAP-2.png)
 
 ### Tabla CDP después del ataque
-![Tabla CDP después del ataque](images/image7.png)
+![Tabla CDP después del ataque](https://i.postimg.cc/43WWdbT8/CDP-CAP-3.png)
 
-### Impacto en el dispositivo
-![Impacto en el dispositivo](images/image8.png)
-
-### Evidencia final
-![Evidencia final](images/image10.png)
+![Tabla CDP después del ataque 2](https://i.postimg.cc/wxC07jSY/CDP-CAP-3-3.png)
 
 ---
 
@@ -124,6 +114,8 @@ Desactivar el protocolo CDP únicamente en los puertos donde se conectan hosts, 
 SW(config-if)# no cdp enable
 ```
 
+![Resultado deshabilitar CDP en puertos](https://i.postimg.cc/s2gJtQZg/CDP-M-1.png)
+
 ### 2. Deshabilitar CDP globalmente
 Desactivar CDP en todos los puertos del switch simultáneamente, eliminando por completo la capacidad del dispositivo de enviar o recibir mensajes CDP si no se está usando.
 
@@ -131,10 +123,21 @@ Desactivar CDP en todos los puertos del switch simultáneamente, eliminando por 
 SW(config)# no cdp run
 ```
 
+![Resultado deshabilitar CDP globalmente](https://i.postimg.cc/NMykj34V/CDP-M-2.png)
+
 ### 3. Limitar el rate de CDP con Storm Control
 Función que monitorea el volumen de tráfico broadcast y multicast por puerto. Cuando supera el umbral definido, el switch apaga el puerto automáticamente para proteger los recursos del dispositivo.
 
+```
+SW1(config)# interface range e0/1 , e0/3
+SW1(config-if-range)# storm-control broadcast level 10
+SW1(config-if-range)# storm-control action shutdown
+SW1(config-if-range)# exit
+```
+
+![Resultado Storm Control](https://i.postimg.cc/ydJy8Mjs/CDP-M-3.png)
+
 ---
 
-> ⚠️ **Este script es únicamente con fines educativos y de investigación en entornos controlados.**
+> ⚠️ **Este script es únicamente con fines educativos y de investigación en entornos controlados.**  
 > ⚠️ **BY: Elianny**

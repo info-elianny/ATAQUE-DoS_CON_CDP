@@ -1,7 +1,6 @@
 # 🛡️ Ataque DoS con el Protocolo CDP
 
-📹 [Video demostración](https://youtu.be/ayDn1lWABpM) | 📂 [Repositorio](https://github.com/info-elianny/ATAQUE-DoS_CON_CDP)
-
+📹 [Video demostración](https://youtu.be/ayDn1lWABpM)
 ---
 
 ## 📌 Objetivo del Laboratorio
